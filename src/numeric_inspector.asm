@@ -32,19 +32,18 @@ section .text
     global main
 
 main:
-    mov rbp, rsp; for correct debugging
-    ; --- Part B, Task 1: Load values into registers ---
-    movzx r8,  byte [byte_value]      ; Zero-extend 8-bit byte to 64-bit R8
-    movzx r9,  word [word_value]      ; Zero-extend 16-bit word to 64-bit R9
-    mov   eax, [dword_value]          ; Load 32-bit dword into EAX (upper 32 bits of RAX zeroed)
-    mov   r10, qword [qword_value]    ; Load 64-bit qword into R10
-    mov   rax, qword [first_number]   ; Load 125 into RAX
-    mov   rbx, qword [second_number]  ; Load 8 into RBX
+   ; --- Part B, Task 1: Load values into registers ---
+    movzx r8,   byte [byte_value]      ; Zero-extend 8-bit byte to 64-bit R8
+    movzx r9,   word [word_value]      ; Zero-extend 16-bit word to 64-bit R9
+    mov   r11d, [dword_value]          ; Load 32-bit dword into R11D (upper 32 bits of R11 zeroed)
+    mov   r10,  qword [qword_value]    ; Load 64-bit qword into R10
+    mov   rax,  qword [first_number]   ; Load 125 into RAX
+    mov   rbx,  qword [second_number]  ; Load 8 into RBX
 
     ; --- Part B, Task 2: Store loaded values into .bss memory ---
     mov   qword [saved_byte],   r8
     mov   qword [saved_word],   r9
-    mov   qword [saved_dword],  rax
+    mov   qword [saved_dword],  r11    ; 0x12345678
     mov   qword [saved_qword],  r10
     mov   qword [saved_first],  rax
     mov   qword [saved_second], rbx
